@@ -101,5 +101,6 @@ def classify(item: DriftItem, obj: dict | None, approved: Approved,
     if event.user in rule.identities:
         return Finding(item, EXPECTED, f"approved manager {owner.manager}; audit identity {event.user} matches",
                        sev, owners, rule, event)
-    return Finding(item, REAL, f"manager name {owner.manager} is approved, but the write came from {event.user}",
+    who = event.user + (f" (impersonating {event.impersonated})" if event.impersonated else "")
+    return Finding(item, REAL, f"manager name {owner.manager} is approved, but the write came from {who}",
                    sev, owners, rule, event)

@@ -39,3 +39,13 @@ def test_parse_time_formats():
     a = audit.parse_time("2026-12-18T12:32:48.941457Z")
     b = audit.parse_time("2026-12-18T12:32:48Z")
     assert 0.9 < (a - b).total_seconds() < 1.0
+
+
+def test_impersonation_is_recorded_and_user_stays_the_real_caller():
+    line = ('{"kind":"Event","apiVersion":"audit.k8s.io/v1","stage":"ResponseComplete","auditID":"i1","verb":"patch",'
+            '"user":{"username":"minikube-user"},"impersonatedUser":{"username":"' + HPA + '"},'
+            '"userAgent":"kubectl.exe/v1","objectRef":{"resource":"deployments","namespace":"n","name":"d","subresource":"scale"},'
+            '"responseStatus":{"code":200},"stageTimestamp":"2026-12-19T10:00:00.000000Z"}')
+    (ev,) = audit.parse_lines([line])
+    assert ev.user == "minikube-user" and ev.impersonated == HPA
+    assert "impersonating" in ev.short()

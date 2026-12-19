@@ -33,6 +33,35 @@ def cmd_scan(a: argparse.Namespace) -> int:
     return 1 if any(f.verdict == REAL for f in res.findings) else 0
 
 
+def cmd_suggest(a: argparse.Namespace) -> int:
+    """Print approved-owner entries for the owners found in the current drift, for a human to review."""
+    approved = approved_mod.load(a.approved)
+    res = scan(a.tf_dir, a.context, approved, identity_check=False, plan_file=a.plan_json)
+    events = audit.load_file(a.audit_file) if a.audit_file else audit.load_cluster(a.context)
+    seen: set[tuple] = set()
+    print("# Review each entry. Keep it only if the identity is the controller you expect.")
+    print("# DriftOwn cannot tell a controller from a person who happened to make the same change.\n")
+    print("owners:")
+    for f in res.findings:
+        if f.rule is not None or not f.owners:
+            continue
+        o = f.owners[-1]
+        ev = audit.find_write(events, f.item.resource, f.item.namespace, f.item.name, o.subresource, near=o.time)
+        key = (f.item.kind, f.item.field, o.manager, o.subresource, ev.user if ev else None)
+        if key in seen or ev is None:
+            continue
+        seen.add(key)
+        print(f"  - id: {f.item.kind.lower()}-{o.manager}-{f.item.tokens[-1][2:] if f.item.tokens else 'x'}".replace(" ", "-"))
+        print(f"    kind: {f.item.kind}")
+        print(f"    field: {f.item.field}")
+        print(f"    manager: {o.manager}")
+        if o.subresource:
+            print(f"    subresource: {o.subresource}")
+        print(f"    identities: [{ev.user}]")
+        print(f"    verified: false   # seen once, in this cluster; set to true after you confirm it")
+    return 0
+
+
 def cmd_rules(a: argparse.Namespace) -> int:
     store = RuleStore(a.state_dir)
     if a.action == "list":
@@ -105,6 +134,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--format", choices=["text", "json"], default="text")
     _common(s)
     s.set_defaults(fn=cmd_scan)
+
+    q = sub.add_parser("suggest", help="print approved-owner entries for the owners seen in the current drift")
+    q.add_argument("--tf-dir")
+    q.add_argument("--plan-json")
+    _common(q)
+    q.set_defaults(fn=cmd_suggest)
 
     r = sub.add_parser("rules", help="list, show, approve or reject proposed ignore rules")
     r.add_argument("action", choices=["list", "show", "approve", "reject"])

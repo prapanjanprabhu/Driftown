@@ -30,10 +30,12 @@ class AuditEvent:
     subresource: str | None
     code: int
     request: dict | None = None     # request body, when the policy logs it
+    impersonated: str | None = None  # set when the caller used `--as`; `user` is still the real caller
 
     def short(self) -> str:
         sub = f"/{self.subresource}" if self.subresource else ""
-        return f"{self.verb} {self.resource}{sub} by {self.user}"
+        who = f"{self.user} (impersonating {self.impersonated})" if self.impersonated else self.user
+        return f"{self.verb} {self.resource}{sub} by {who}"
 
 
 def parse_time(text: str) -> datetime:
@@ -77,6 +79,7 @@ def parse_lines(lines: Iterable[str]) -> list[AuditEvent]:
                 subresource=ref.get("subresource") or None,
                 code=int(status.get("code", 0)),
                 request=e.get("requestObject"),
+                impersonated=(e.get("impersonatedUser") or {}).get("username"),
             )
         except (KeyError, ValueError):
             continue

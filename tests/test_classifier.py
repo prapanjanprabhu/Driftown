@@ -60,3 +60,12 @@ def test_unapproved_owner_wins_over_approved_one(items, objects, approved, event
     extra = copy.deepcopy(obj["metadata"]["managedFields"][0]); extra["manager"] = "someone"
     obj["metadata"]["managedFields"].append(extra)
     assert classify(items["web-01"], obj, approved, events).verdict == REAL
+
+
+def test_hpa_impersonation_is_real(items, objects, approved, events):
+    """An admin who impersonates the HPA is recorded as the admin, so the fake name is still caught."""
+    import dataclasses
+    imp = dataclasses.replace(next(e for e in events if e.name == "web-01" and e.subresource == "scale"),
+                              user="minikube-user", impersonated="system:serviceaccount:kube-system:horizontal-pod-autoscaler")
+    f = classify(items["web-01"], objects["web-01"], approved, [imp])
+    assert f.verdict == REAL and "impersonating" in f.reason
