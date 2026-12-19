@@ -1,0 +1,2959 @@
+{
+ "resource_drift": [
+  {
+   "address": "kubernetes_deployment_v1.app[\"api-01\"]",
+   "mode": "managed",
+   "type": "kubernetes_deployment_v1",
+   "name": "app",
+   "index": "api-01",
+   "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "id": "driftown-lab/api-01",
+     "metadata": [
+      {
+       "annotations": null,
+       "generate_name": "",
+       "generation": 1,
+       "labels": {
+        "app": "api-01",
+        "tier": "api"
+       },
+       "name": "api-01",
+       "namespace": "driftown-lab",
+       "resource_version": "490",
+       "uid": "47d16ace-8ae5-40d3-99fb-f9097401d021"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "2",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "api-01"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": null,
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "api-01"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": null,
+             "command": null,
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "api-01-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": null,
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after": {
+     "id": "driftown-lab/api-01",
+     "metadata": [
+      {
+       "annotations": {},
+       "generate_name": "",
+       "generation": 2,
+       "labels": {
+        "app": "api-01",
+        "tier": "api"
+       },
+       "name": "api-01",
+       "namespace": "driftown-lab",
+       "resource_version": "4851",
+       "uid": "47d16ace-8ae5-40d3-99fb-f9097401d021"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "2",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "api-01"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "api-01"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "api-01-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.9",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": {},
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after_unknown": {},
+    "before_sensitive": {
+     "metadata": [
+      {
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "after_sensitive": {
+     "metadata": [
+      {
+       "annotations": {},
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_selector": {},
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "address": "kubernetes_deployment_v1.app[\"api-02\"]",
+   "mode": "managed",
+   "type": "kubernetes_deployment_v1",
+   "name": "app",
+   "index": "api-02",
+   "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "id": "driftown-lab/api-02",
+     "metadata": [
+      {
+       "annotations": null,
+       "generate_name": "",
+       "generation": 1,
+       "labels": {
+        "app": "api-02",
+        "tier": "api"
+       },
+       "name": "api-02",
+       "namespace": "driftown-lab",
+       "resource_version": "502",
+       "uid": "3aac3bbb-b26b-4a15-b500-f47ee2a07d15"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "2",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "api-02"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": null,
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "api-02"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": null,
+             "command": null,
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "api-02-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": null,
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after": {
+     "id": "driftown-lab/api-02",
+     "metadata": [
+      {
+       "annotations": {},
+       "generate_name": "",
+       "generation": 1,
+       "labels": {
+        "app": "api-02",
+        "owner": "alice",
+        "tier": "api"
+       },
+       "name": "api-02",
+       "namespace": "driftown-lab",
+       "resource_version": "4829",
+       "uid": "3aac3bbb-b26b-4a15-b500-f47ee2a07d15"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "2",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "api-02"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "api-02"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "api-02-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": {},
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after_unknown": {},
+    "before_sensitive": {
+     "metadata": [
+      {
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "after_sensitive": {
+     "metadata": [
+      {
+       "annotations": {},
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_selector": {},
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "address": "kubernetes_deployment_v1.app[\"api-03\"]",
+   "mode": "managed",
+   "type": "kubernetes_deployment_v1",
+   "name": "app",
+   "index": "api-03",
+   "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "id": "driftown-lab/api-03",
+     "metadata": [
+      {
+       "annotations": null,
+       "generate_name": "",
+       "generation": 1,
+       "labels": {
+        "app": "api-03",
+        "tier": "api"
+       },
+       "name": "api-03",
+       "namespace": "driftown-lab",
+       "resource_version": "489",
+       "uid": "7f0ea8f1-3b79-4747-bd05-6f6f42bb2f80"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "2",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "api-03"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": null,
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "api-03"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": null,
+             "command": null,
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "api-03-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": null,
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after": {
+     "id": "driftown-lab/api-03",
+     "metadata": [
+      {
+       "annotations": {},
+       "generate_name": "",
+       "generation": 2,
+       "labels": {
+        "app": "api-03",
+        "tier": "api"
+       },
+       "name": "api-03",
+       "namespace": "driftown-lab",
+       "resource_version": "4861",
+       "uid": "7f0ea8f1-3b79-4747-bd05-6f6f42bb2f80"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "2",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "api-03"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "api-03"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "api-03-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              },
+              {
+               "name": "DEBUG",
+               "value": "1",
+               "value_from": []
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": {},
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after_unknown": {},
+    "before_sensitive": {
+     "metadata": [
+      {
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "after_sensitive": {
+     "metadata": [
+      {
+       "annotations": {},
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              },
+              {
+               "value_from": []
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_selector": {},
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "address": "kubernetes_deployment_v1.app[\"web-01\"]",
+   "mode": "managed",
+   "type": "kubernetes_deployment_v1",
+   "name": "app",
+   "index": "web-01",
+   "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "id": "driftown-lab/web-01",
+     "metadata": [
+      {
+       "annotations": null,
+       "generate_name": "",
+       "generation": 1,
+       "labels": {
+        "app": "web-01",
+        "tier": "web"
+       },
+       "name": "web-01",
+       "namespace": "driftown-lab",
+       "resource_version": "476",
+       "uid": "bcfc1966-8547-4487-8464-8ff2d89c0340"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "2",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "web-01"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": null,
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "web-01"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": null,
+             "command": null,
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "web-01-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": null,
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after": {
+     "id": "driftown-lab/web-01",
+     "metadata": [
+      {
+       "annotations": {},
+       "generate_name": "",
+       "generation": 2,
+       "labels": {
+        "app": "web-01",
+        "tier": "web"
+       },
+       "name": "web-01",
+       "namespace": "driftown-lab",
+       "resource_version": "4835",
+       "uid": "bcfc1966-8547-4487-8464-8ff2d89c0340"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "4",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "web-01"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "web-01"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "web-01-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": {},
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after_unknown": {},
+    "before_sensitive": {
+     "metadata": [
+      {
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "after_sensitive": {
+     "metadata": [
+      {
+       "annotations": {},
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_selector": {},
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "address": "kubernetes_deployment_v1.app[\"web-02\"]",
+   "mode": "managed",
+   "type": "kubernetes_deployment_v1",
+   "name": "app",
+   "index": "web-02",
+   "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "id": "driftown-lab/web-02",
+     "metadata": [
+      {
+       "annotations": null,
+       "generate_name": "",
+       "generation": 1,
+       "labels": {
+        "app": "web-02",
+        "tier": "web"
+       },
+       "name": "web-02",
+       "namespace": "driftown-lab",
+       "resource_version": "471",
+       "uid": "46cea6fd-9c62-4fd2-ab4f-86153944c16c"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "2",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "web-02"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": null,
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "web-02"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": null,
+             "command": null,
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "web-02-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": null,
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after": {
+     "id": "driftown-lab/web-02",
+     "metadata": [
+      {
+       "annotations": {},
+       "generate_name": "",
+       "generation": 2,
+       "labels": {
+        "app": "web-02",
+        "tier": "web"
+       },
+       "name": "web-02",
+       "namespace": "driftown-lab",
+       "resource_version": "4840",
+       "uid": "46cea6fd-9c62-4fd2-ab4f-86153944c16c"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "4",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "web-02"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "web-02"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "web-02-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": {},
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after_unknown": {},
+    "before_sensitive": {
+     "metadata": [
+      {
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "after_sensitive": {
+     "metadata": [
+      {
+       "annotations": {},
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_selector": {},
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "address": "kubernetes_deployment_v1.app[\"web-03\"]",
+   "mode": "managed",
+   "type": "kubernetes_deployment_v1",
+   "name": "app",
+   "index": "web-03",
+   "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "id": "driftown-lab/web-03",
+     "metadata": [
+      {
+       "annotations": null,
+       "generate_name": "",
+       "generation": 1,
+       "labels": {
+        "app": "web-03",
+        "tier": "web"
+       },
+       "name": "web-03",
+       "namespace": "driftown-lab",
+       "resource_version": "501",
+       "uid": "1488dbe1-7b83-4afc-a6a9-184b9895c92d"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "2",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "web-03"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": null,
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "web-03"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": null,
+             "command": null,
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "web-03-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": null,
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after": {
+     "id": "driftown-lab/web-03",
+     "metadata": [
+      {
+       "annotations": {},
+       "generate_name": "",
+       "generation": 2,
+       "labels": {
+        "app": "web-03",
+        "tier": "web"
+       },
+       "name": "web-03",
+       "namespace": "driftown-lab",
+       "resource_version": "4875",
+       "uid": "1488dbe1-7b83-4afc-a6a9-184b9895c92d"
+      }
+     ],
+     "spec": [
+      {
+       "min_ready_seconds": 0,
+       "paused": false,
+       "progress_deadline_seconds": 600,
+       "replicas": "5",
+       "revision_history_limit": 10,
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {
+          "app": "web-03"
+         }
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {
+           "max_surge": "25%",
+           "max_unavailable": "25%"
+          }
+         ],
+         "type": "RollingUpdate"
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "generate_name": "",
+           "generation": 0,
+           "labels": {
+            "app": "web-03"
+           },
+           "name": "",
+           "namespace": "",
+           "resource_version": "",
+           "uid": ""
+          }
+         ],
+         "spec": [
+          {
+           "active_deadline_seconds": 0,
+           "affinity": [],
+           "automount_service_account_token": true,
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "name": "LOG_LEVEL",
+               "value": "",
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {
+                   "key": "LOG_LEVEL",
+                   "name": "web-03-config",
+                   "optional": false
+                  }
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "image": "registry.k8s.io/pause:3.10",
+             "image_pull_policy": "IfNotPresent",
+             "lifecycle": [],
+             "liveness_probe": [],
+             "name": "app",
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {
+                "memory": "16Mi"
+               },
+               "requests": {
+                "cpu": "5m",
+                "memory": "8Mi"
+               }
+              }
+             ],
+             "restart_policy": "",
+             "security_context": [],
+             "startup_probe": [],
+             "stdin": false,
+             "stdin_once": false,
+             "termination_message_path": "/dev/termination-log",
+             "termination_message_policy": "File",
+             "tty": false,
+             "volume_device": [],
+             "volume_mount": [],
+             "working_dir": ""
+            }
+           ],
+           "dns_config": [],
+           "dns_policy": "ClusterFirst",
+           "enable_service_links": true,
+           "host_aliases": [],
+           "host_ipc": false,
+           "host_network": false,
+           "host_pid": false,
+           "hostname": "",
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_name": "",
+           "node_selector": {},
+           "os": [],
+           "priority_class_name": "",
+           "readiness_gate": [],
+           "restart_policy": "Always",
+           "runtime_class_name": "",
+           "scheduler_name": "default-scheduler",
+           "security_context": [],
+           "service_account_name": "",
+           "share_process_namespace": false,
+           "subdomain": "",
+           "termination_grace_period_seconds": 30,
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "timeouts": null,
+     "wait_for_rollout": false
+    },
+    "after_unknown": {},
+    "before_sensitive": {
+     "metadata": [
+      {
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "after_sensitive": {
+     "metadata": [
+      {
+       "annotations": {},
+       "labels": {}
+      }
+     ],
+     "spec": [
+      {
+       "selector": [
+        {
+         "match_expressions": [],
+         "match_labels": {}
+        }
+       ],
+       "strategy": [
+        {
+         "rolling_update": [
+          {}
+         ]
+        }
+       ],
+       "template": [
+        {
+         "metadata": [
+          {
+           "annotations": {},
+           "labels": {}
+          }
+         ],
+         "spec": [
+          {
+           "affinity": [],
+           "container": [
+            {
+             "args": [],
+             "command": [],
+             "env": [
+              {
+               "value_from": [
+                {
+                 "config_map_key_ref": [
+                  {}
+                 ],
+                 "field_ref": [],
+                 "resource_field_ref": [],
+                 "secret_key_ref": []
+                }
+               ]
+              }
+             ],
+             "env_from": [],
+             "lifecycle": [],
+             "liveness_probe": [],
+             "port": [],
+             "readiness_probe": [],
+             "resources": [
+              {
+               "limits": {},
+               "requests": {}
+              }
+             ],
+             "security_context": [],
+             "startup_probe": [],
+             "volume_device": [],
+             "volume_mount": []
+            }
+           ],
+           "dns_config": [],
+           "host_aliases": [],
+           "image_pull_secrets": [],
+           "init_container": [],
+           "node_selector": {},
+           "os": [],
+           "readiness_gate": [],
+           "security_context": [],
+           "toleration": [],
+           "topology_spread_constraint": [],
+           "volume": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

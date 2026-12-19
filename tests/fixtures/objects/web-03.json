@@ -1,0 +1,154 @@
+{
+ "apiVersion": "apps/v1",
+ "kind": "Deployment",
+ "metadata": {
+  "name": "web-03",
+  "namespace": "driftown-lab",
+  "labels": {
+   "app": "web-03",
+   "tier": "web"
+  },
+  "managedFields": [
+   {
+    "apiVersion": "apps/v1",
+    "fieldsType": "FieldsV1",
+    "fieldsV1": {
+     "f:spec": {
+      "f:replicas": {}
+     }
+    },
+    "manager": "kube-controller-manager",
+    "operation": "Update",
+    "subresource": "scale"
+   },
+   {
+    "apiVersion": "apps/v1",
+    "fieldsType": "FieldsV1",
+    "fieldsV1": {
+     "f:metadata": {
+      "f:labels": {
+       ".": {},
+       "f:app": {},
+       "f:tier": {}
+      }
+     },
+     "f:spec": {
+      "f:progressDeadlineSeconds": {},
+      "f:revisionHistoryLimit": {},
+      "f:selector": {},
+      "f:strategy": {
+       "f:rollingUpdate": {
+        ".": {},
+        "f:maxSurge": {},
+        "f:maxUnavailable": {}
+       },
+       "f:type": {}
+      },
+      "f:template": {
+       "f:metadata": {
+        "f:labels": {
+         ".": {},
+         "f:app": {}
+        }
+       },
+       "f:spec": {
+        "f:automountServiceAccountToken": {},
+        "f:containers": {
+         "k:{\"name\":\"app\"}": {
+          ".": {},
+          "f:env": {
+           ".": {},
+           "k:{\"name\":\"LOG_LEVEL\"}": {
+            ".": {},
+            "f:name": {},
+            "f:valueFrom": {
+             ".": {},
+             "f:configMapKeyRef": {}
+            }
+           }
+          },
+          "f:image": {},
+          "f:imagePullPolicy": {},
+          "f:name": {},
+          "f:resources": {
+           ".": {},
+           "f:limits": {
+            ".": {},
+            "f:memory": {}
+           },
+           "f:requests": {
+            ".": {},
+            "f:cpu": {},
+            "f:memory": {}
+           }
+          },
+          "f:terminationMessagePath": {},
+          "f:terminationMessagePolicy": {}
+         }
+        },
+        "f:dnsPolicy": {},
+        "f:enableServiceLinks": {},
+        "f:restartPolicy": {},
+        "f:schedulerName": {},
+        "f:securityContext": {},
+        "f:shareProcessNamespace": {},
+        "f:terminationGracePeriodSeconds": {}
+       }
+      }
+     }
+    },
+    "manager": "HashiCorp",
+    "operation": "Update",
+    "time": "2026-12-18T12:31:45Z"
+   },
+   {
+    "apiVersion": "apps/v1",
+    "fieldsType": "FieldsV1",
+    "fieldsV1": {
+     "f:metadata": {
+      "f:annotations": {
+       ".": {},
+       "f:deployment.kubernetes.io/revision": {}
+      }
+     },
+     "f:status": {
+      "f:availableReplicas": {},
+      "f:conditions": {
+       ".": {},
+       "k:{\"type\":\"Available\"}": {
+        ".": {},
+        "f:lastTransitionTime": {},
+        "f:lastUpdateTime": {},
+        "f:message": {},
+        "f:reason": {},
+        "f:status": {},
+        "f:type": {}
+       },
+       "k:{\"type\":\"Progressing\"}": {
+        ".": {},
+        "f:lastTransitionTime": {},
+        "f:lastUpdateTime": {},
+        "f:message": {},
+        "f:reason": {},
+        "f:status": {},
+        "f:type": {}
+       }
+      },
+      "f:observedGeneration": {},
+      "f:readyReplicas": {},
+      "f:replicas": {},
+      "f:terminatingReplicas": {},
+      "f:updatedReplicas": {}
+     }
+    },
+    "manager": "kube-controller-manager",
+    "operation": "Update",
+    "subresource": "status",
+    "time": "2026-12-19T12:38:11Z"
+   }
+  ]
+ },
+ "spec": {
+  "replicas": 5
+ }
+}

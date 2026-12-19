@@ -195,3 +195,11 @@ def parse_readable(field: str) -> list[str]:
         else:
             raise PathError(f"cannot parse field {field!r}")
     return tokens
+
+
+def kind_info(kind: str) -> tuple[str, str]:
+    """(API group, plural resource name) for a kind such as ``Deployment``."""
+    for group, k, resource in RESOURCE_KINDS.values():
+        if k == kind:
+            return group, resource
+    raise KeyError(f"unknown kind {kind!r}")
