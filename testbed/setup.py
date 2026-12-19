@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import os
 import shutil
+import subprocess
 from pathlib import Path
 
 from driftown.shell import run
@@ -48,6 +49,10 @@ def main(argv: list[str] | None = None) -> int:
 
     print("[3/4] Creating the workloads with Terraform")
     lab.terraform("init", "-input=false", "-no-color")
+    if lab.PROFILE != "driftown":      # a second cluster keeps its own Terraform state in its own workspace
+        env = {k: v for k, v in os.environ.items() if k != "TF_WORKSPACE"}
+        subprocess.run(["terraform", f"-chdir={lab.TF_DIR}", "workspace", "new", lab.PROFILE],
+                       env=env, capture_output=True, text=True)
     lab.apply()
     out = lab.outputs()
 

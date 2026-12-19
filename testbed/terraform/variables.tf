@@ -39,3 +39,9 @@ variable "image" {
   type        = string
   default     = "registry.k8s.io/pause:3.10"
 }
+
+variable "statefulset_count" {
+  description = "Number of StatefulSets (db-01...). 0 keeps the lab Deployment-only; experiment 2 sets 4."
+  type        = number
+  default     = 0
+}

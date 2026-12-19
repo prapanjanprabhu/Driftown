@@ -5,6 +5,7 @@ locals {
   web  = toset([for i in range(1, var.web_count + 1) : format("web-%02d", i)])
   api  = toset([for i in range(1, var.api_count + 1) : format("api-%02d", i)])
   apps = setunion(local.web, local.api)
+  db   = toset([for i in range(1, var.statefulset_count + 1) : format("db-%02d", i)])
 }
 
 resource "kubernetes_namespace_v1" "lab" {
@@ -95,4 +96,44 @@ resource "kubernetes_service_v1" "svc" {
       target_port = 8080
     }
   }
+}
+
+# Second workload kind for experiment 2. db-01 and db-02 get an HPA outside Terraform.
+resource "kubernetes_stateful_set_v1" "db" {
+  for_each = local.db
+
+  metadata {
+    name      = each.key
+    namespace = kubernetes_namespace_v1.lab.metadata[0].name
+    labels    = { app = each.key, tier = "db" }
+  }
+
+  spec {
+    replicas     = var.base_replicas
+    service_name = each.key
+
+    selector {
+      match_labels = { app = each.key }
+    }
+
+    template {
+      metadata {
+        labels = { app = each.key }
+      }
+
+      spec {
+        container {
+          name  = "app"
+          image = var.image
+
+          resources {
+            requests = { cpu = "5m", memory = "8Mi" }
+            limits   = { memory = "16Mi" }
+          }
+        }
+      }
+    }
+  }
+
+  wait_for_rollout = false
 }

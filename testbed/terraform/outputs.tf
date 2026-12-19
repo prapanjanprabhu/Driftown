@@ -14,3 +14,7 @@ output "api_deployments" {
 output "base_replicas" {
   value = var.base_replicas
 }
+
+output "statefulsets" {
+  value = sort(tolist(local.db))
+}
