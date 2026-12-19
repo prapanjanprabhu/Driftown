@@ -120,3 +120,36 @@ class GuardState:
         self.seen = (self.seen + ids)[-self.keep:]
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps({"seen": self.seen}), encoding="utf-8")
+
+
+def block_instances(tf_dir: str | None, cands: list[Candidate], store_fallback: bool = False) -> dict[str, list[tuple[str, str]]]:
+    """Which objects a rule hides: every instance of its resource block in the Terraform state.
+
+    ``ignore_changes`` is static, so it hides the field on every instance of a ``for_each``
+    block, including ones that never drifted. Without a Terraform directory the instances
+    seen drifting are used instead (``store_fallback``).
+    """
+    out: dict[str, list[tuple[str, str]]] = {}
+    state = None
+    if tf_dir:
+        from driftown.shell import run_json
+        state = run_json(["terraform", f"-chdir={tf_dir}", "show", "-json"])
+
+    def walk(mod: dict):
+        yield from mod.get("resources", [])
+        for child in mod.get("child_modules", []):
+            yield from walk(child)
+
+    for c in cands:
+        found: list[tuple[str, str]] = []
+        if state:
+            for r in walk(state.get("values", {}).get("root_module", {})):
+                if r["address"].startswith(c.block + "[") or r["address"] == c.block:
+                    meta = (r["values"].get("metadata") or [{}])[0]
+                    found.append((meta.get("namespace") or "", meta.get("name") or ""))
+        elif store_fallback:
+            for addr in c.instances:
+                name = addr.split('["')[-1].rstrip('"]')
+                found += [(ns, name) for ns in c.namespaces]
+        out[c.id] = found
+    return out

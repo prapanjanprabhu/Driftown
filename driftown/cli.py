@@ -65,32 +65,6 @@ def cmd_rules(a: argparse.Namespace) -> int:
     return 0
 
 
-def _instances(a: argparse.Namespace, cands) -> dict[str, list[tuple[str, str]]]:
-    """Which objects a rule hides: every instance of the block in the Terraform state."""
-    out: dict[str, list[tuple[str, str]]] = {}
-    state = None
-    if a.tf_dir:
-        from driftown.shell import run_json
-        state = run_json(["terraform", f"-chdir={a.tf_dir}", "show", "-json"])
-    for c in cands:
-        found = []
-        if state:
-            def walk(mod: dict):
-                yield from mod.get("resources", [])
-                for child in mod.get("child_modules", []):
-                    yield from walk(child)
-            for r in walk(state.get("values", {}).get("root_module", {})):
-                if r["address"].startswith(c.block + "[") or r["address"] == c.block:
-                    meta = (r["values"].get("metadata") or [{}])[0]
-                    found.append((meta.get("namespace") or "", meta.get("name") or ""))
-        else:  # no Terraform directory: fall back to the instances seen drifting
-            for addr in c.instances:
-                name = addr.split('["')[-1].rstrip('"]')
-                found += [(ns, name) for ns in c.namespaces]
-        out[c.id] = found
-    return out
-
-
 def cmd_guard(a: argparse.Namespace) -> int:
     store = RuleStore(a.state_dir)
     cands = store.by_status("approved")
@@ -100,7 +74,7 @@ def cmd_guard(a: argparse.Namespace) -> int:
     approved = approved_mod.load(a.approved)
     events = audit.load_file(a.audit_file) if a.audit_file else audit.load_cluster(a.context)
     state = guard.GuardState(a.state_dir)
-    inst = _instances(a, cands)
+    inst = guard.block_instances(a.tf_dir, cands, store_fallback=True)
 
     def fetch(kind: str, ns: str, name: str):
         group, resource = paths.kind_info(kind)

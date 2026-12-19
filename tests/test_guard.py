@@ -65,3 +65,14 @@ def test_body_touches():
     assert guard.body_touches({"spec": {"replicas": 3}}, ["f:spec", "f:replicas"])
     assert not guard.body_touches({"spec": {"paused": True}}, ["f:spec", "f:replicas"])
     assert not guard.body_touches({"metadata": {}}, ["f:spec", "f:replicas"])
+
+
+def test_block_instances_from_terraform_state(monkeypatch, cand):
+    state = {"values": {"root_module": {"resources": [
+        {"address": 'kubernetes_deployment_v1.app["web-01"]', "values": {"metadata": [{"namespace": NS, "name": "web-01"}]}},
+        {"address": 'kubernetes_deployment_v1.app["api-01"]', "values": {"metadata": [{"namespace": NS, "name": "api-01"}]}},
+        {"address": 'kubernetes_service_v1.svc["web-01"]', "values": {"metadata": [{"namespace": NS, "name": "web-01"}]}},
+    ]}}}
+    monkeypatch.setattr("driftown.shell.run_json", lambda *a, **k: state)
+    got = guard.block_instances("tf", [cand])
+    assert got[cand.id] == [(NS, "web-01"), (NS, "api-01")]
