@@ -19,6 +19,16 @@ owners:
     verified: true
     note: The HorizontalPodAutoscaler controller writes the scale subresource.
 
+  - id: hpa-statefulset-replicas
+    kind: StatefulSet
+    field: .spec.replicas
+    manager: kube-controller-manager
+    subresource: scale
+    identities:
+      - system:serviceaccount:kube-system:horizontal-pod-autoscaler
+    verified: true
+    note: Same controller and identity as for Deployments; observed on StatefulSet db-01.
+
 # Managers that mean "Terraform itself". Ownership by these is not drift by a third party.
 terraform_managers:
   - HashiCorp
