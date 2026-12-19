@@ -1,0 +1,6 @@
+# B2 baseline: real tfdrift with the finest ignore rule it can express for replicas.
+# tfdrift reports the Kubernetes provider's nested blocks as one top-level attribute
+# (`spec`), so `spec` is the narrowest attribute a rule can name.
+ignore:
+  - resource: 'kubernetes_deployment_v1.app*'
+    attribute: spec
