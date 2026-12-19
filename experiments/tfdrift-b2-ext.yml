@@ -1,0 +1,6 @@
+# B2 baseline for experiment 2: the narrowest rule real tfdrift can express, for both workload kinds.
+ignore:
+  - resource: 'kubernetes_deployment_v1.app*'
+    attribute: spec
+  - resource: 'kubernetes_stateful_set_v1.db*'
+    attribute: spec

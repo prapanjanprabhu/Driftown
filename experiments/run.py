@@ -42,7 +42,7 @@ CTX = lab.CONTEXT
 
 
 def unit(kind: str, name: str) -> str:
-    return name if kind == "Deployment" else f"{kind}/{name}"
+    return name if kind in ("Deployment", "StatefulSet") else f"{kind}/{name}"
 
 
 def tfdrift_alerts(config: Path | None) -> tuple[list[str], float]:
@@ -61,7 +61,8 @@ def tfdrift_alerts(config: Path | None) -> tuple[list[str], float]:
     for w in data["workspaces"]:
         for r in w["drifted_resources"]:
             m = re.search(r'\["([^"]+)"\]$', r["address"])
-            alerts.append(m.group(1) if r["resource_type"].startswith("kubernetes_deployment") and m else r["address"])
+            workload = r["resource_type"].startswith(("kubernetes_deployment", "kubernetes_stateful_set"))
+            alerts.append(m.group(1) if workload and m else r["address"])
     return sorted(set(alerts)), secs
 
 

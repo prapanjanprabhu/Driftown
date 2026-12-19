@@ -21,6 +21,8 @@ from pathlib import Path
 
 from experiments import scenarios as sc
 
+SCN_NAMES = {"S1": "HPA", "S2": "person edit", "S3": "kubectl scale", "S4": "fake name", "S5": "fake name + impersonation",
+             "S6": "HPA then person", "S7": "person then HPA"}
 ORDER = ["B1", "B2-norule", "B2", "B3", "B4", "B5", "B6"]
 NAMES = {
     "B1": "Plain terraform plan -refresh-only",
@@ -52,8 +54,9 @@ def score(rounds: list[dict], method: str) -> dict:
                 tp += hit
                 fn += not hit
                 per_scn.setdefault(scn, []).append(int(hit))
-            elif hit:
-                fp += 1
+            else:
+                fp += hit
+                per_scn.setdefault(scn, []).append(int(not hit))     # expected: correct = no alert
         fp += len(alerted - set(truth))        # alerts on untouched objects or other kinds
     real = tp + fn
     prec = tp / (tp + fp) if tp + fp else float("nan")
@@ -87,11 +90,13 @@ def markdown(rows: list[dict], meta: dict, n_rounds: int) -> str:
         out.append(f"| {r['method']} {NAMES[r['method']]} | {r['alerts']} | {r['tp']} | {r['fp']} | {r['fn']} | "
                    f"{f(r['precision'])} | {f(r['recall'])} | {f(r['f1'])} | {f(r['nr'], 2)} | {f(r['hdr'], 2)} | "
                    f"{f(r['seconds_mean'], 1)} +/- {f(r['seconds_sd'], 1)} |")
-    out += ["", "Recall per scenario (real drift found):", "",
-            "| Method | S2 person edit | S3 kubectl scale | S4 fake manager |", "|---|---|---|---|"]
+    scns = sorted({k for r in rows for k in r["per_scenario_recall"]})
+    out += ["", "Correct rate per scenario (real drift: alerted; expected drift S1 and S7: not alerted):", "",
+            "| Method | " + " | ".join(f"{k} {SCN_NAMES.get(k, '')}" for k in scns) + " |",
+            "|---|" + "---|" * len(scns)]
     for r in rows:
         p = r["per_scenario_recall"]
-        out.append(f"| {r['method']} | {f(p.get('S2', float('nan')), 2)} | {f(p.get('S3', float('nan')), 2)} | {f(p.get('S4', float('nan')), 2)} |")
+        out.append(f"| {r['method']} | " + " | ".join(f(p.get(k, float("nan")), 2) for k in scns) + " |")
     return "\n".join(out)
 
 
@@ -99,24 +104,25 @@ def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
         return 2
-    path = Path(argv[0])
-    data = json.loads(path.read_text(encoding="utf-8"))
-    rows = evaluate(path)
     out_dir = Path("results")
     out_dir.mkdir(exist_ok=True)
-    with open(out_dir / "metrics.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["method", "name", "alerts", "tp", "fp", "fn", "precision", "recall", "f1", "nr", "hdr",
-                    "seconds_mean", "seconds_sd", "recall_S2", "recall_S3", "recall_S4"])
-        for r in rows:
-            p = r["per_scenario_recall"]
-            w.writerow([r["method"], NAMES[r["method"]], r["alerts"], r["tp"], r["fp"], r["fn"],
-                        f(r["precision"]), f(r["recall"]), f(r["f1"]), f(r["nr"]), f(r["hdr"]),
-                        f(r["seconds_mean"], 2), f(r["seconds_sd"], 2),
-                        f(p.get("S2", float("nan"))), f(p.get("S3", float("nan"))), f(p.get("S4", float("nan")))])
-    md = markdown(rows, data["meta"], len(data["rounds"]))
-    (out_dir / "tables.md").write_text(md + "\n", encoding="utf-8")
-    print(md)
+    for arg in argv:
+        path = Path(arg)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        rows = evaluate(path)
+        scns = sorted({k for r in rows for k in r["per_scenario_recall"]})
+        with open(out_dir / f"{path.stem}-metrics.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["method", "name", "alerts", "tp", "fp", "fn", "precision", "recall", "f1", "nr", "hdr",
+                        "seconds_mean", "seconds_sd"] + [f"correct_{k}" for k in scns])
+            for r in rows:
+                p = r["per_scenario_recall"]
+                w.writerow([r["method"], NAMES[r["method"]], r["alerts"], r["tp"], r["fp"], r["fn"],
+                            f(r["precision"]), f(r["recall"]), f(r["f1"]), f(r["nr"]), f(r["hdr"]),
+                            f(r["seconds_mean"], 2), f(r["seconds_sd"], 2)] + [f(p.get(k, float("nan"))) for k in scns])
+        md = markdown(rows, data["meta"], len(data["rounds"]))
+        (out_dir / f"{path.stem}-tables.md").write_text(md + "\n", encoding="utf-8")
+        print(f"## {path.name}\n\n{md}\n")
     return 0
 
 
