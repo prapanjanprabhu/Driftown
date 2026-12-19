@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# DriftOwn working state and experiment scratch files
+.driftown/
+results/raw/
+
+# Editors
+.vscode/
+.idea/
