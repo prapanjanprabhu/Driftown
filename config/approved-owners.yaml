@@ -1,0 +1,31 @@
+# Approved owners: who is allowed to change which field, and which identity
+# the Kubernetes API server must see when it does.
+#
+# A rule matches a drifted field when the kind, the field (or a parent of it),
+# the field manager and the subresource all match. If the identity check is on,
+# the audit-log user must also be one of `identities`.
+#
+# `verified` says whether the identity was observed on a real cluster
+# (Minikube, Kubernetes v1.35.1) for this DriftOwn release.
+
+owners:
+  - id: hpa-deployment-replicas
+    kind: Deployment
+    field: .spec.replicas
+    manager: kube-controller-manager
+    subresource: scale
+    identities:
+      - system:serviceaccount:kube-system:horizontal-pod-autoscaler
+    verified: true
+    note: The HorizontalPodAutoscaler controller writes the scale subresource.
+
+# Managers that mean "Terraform itself". Ownership by these is not drift by a third party.
+terraform_managers:
+  - HashiCorp
+
+# Terraform applies write the whole object, including replicas. The guard must not
+# alert on them. In a lab where Terraform and people share one account, the only way
+# to tell them apart is the User-Agent. A client can fake it, so this is a heuristic;
+# in production give Terraform its own identity and list it under `identities` instead.
+terraform_user_agents:
+  - "HashiCorp/"
