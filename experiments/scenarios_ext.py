@@ -16,6 +16,7 @@ experiment 1, but it does not make the labels independent of the experimenter.
 """
 from __future__ import annotations
 
+import json
 import random
 import time
 from dataclasses import dataclass
@@ -47,12 +48,18 @@ class Event:
 
 
 def _scale_patch(target: str, value: int, manager: str | None = None, impersonate: bool = False) -> None:
+    if impersonate:
+        # The HPA's service account may `update` the scale subresource but not `patch` it, so an
+        # impersonator that copies the HPA has to use `update` too (a PUT to the scale URL).
+        body = json.dumps({"apiVersion": "autoscaling/v1", "kind": "Scale",
+                           "metadata": {"name": target, "namespace": NS}, "spec": {"replicas": value}})
+        url = f"/apis/apps/v1/namespaces/{NS}/{kind_of(target)}s/{target}/scale?fieldManager={manager}"
+        lab.kubectl("replace", "--raw", url, "-f", "-", f"--as={HPA_SA}", input=body)
+        return
     args = ["patch", kind_of(target), target, "--subresource=scale", "--type=merge",
             "-p", '{"spec":{"replicas":%d}}' % value, "-n", NS]
     if manager:
         args.append(f"--field-manager={manager}")
-    if impersonate:
-        args.append(f"--as={HPA_SA}")
     lab.kubectl(*args)
 
 

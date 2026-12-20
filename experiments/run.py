@@ -96,7 +96,9 @@ def phase_rules(state_dir: Path, approved) -> dict:
 def run_round(r: int, approved, cand, instances) -> dict:
     sc.reset()
     verify_clean()
-    started = datetime.now(timezone.utc)
+    # Audit IDs that exist before this round. Comparing IDs, not clock times, avoids the
+    # second or so of skew between this machine and the Minikube VM.
+    before = {e.audit_id for e in audit.load_cluster(CTX)}
     events = sc.inject(r)
     time.sleep(3)                                  # let the audit log catch up
 
@@ -124,8 +126,7 @@ def run_round(r: int, approved, cand, instances) -> dict:
 
     t = time.perf_counter()
     events_log = audit.load_cluster(CTX)
-    fresh = [e for e in events_log if e.time >= started]
-    g = guard.sweep([cand], fresh, approved, set(), instances)
+    g = guard.sweep([cand], events_log, approved, before, instances)
     g += guard.check_owners([cand], approved, instances,
                             lambda kind, ns, name: _fetch(kind, ns, name))
     t_guard = time.perf_counter() - t
