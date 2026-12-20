@@ -1,0 +1,3754 @@
+{
+ "meta": {
+  "started": "2026-12-19T13:16:46.466335+00:00",
+  "profile": "driftown-k133",
+  "kubernetes": "v1.33.1",
+  "seed": 100,
+  "tfdrift": "tfdrift, version 0.5.6"
+ },
+ "rules": [
+  {
+   "id": "kubernetes_deployment_v1.app::spec[0].replicas",
+   "hcl": "# in resource \"kubernetes_deployment_v1\" \"app\"\nlifecycle {\n  ignore_changes = [spec[0].replicas]\n}"
+  },
+  {
+   "id": "kubernetes_stateful_set_v1.db::spec[0].replicas",
+   "hcl": "# in resource \"kubernetes_stateful_set_v1\" \"db\"\nlifecycle {\n  ignore_changes = [spec[0].replicas]\n}"
+  }
+ ],
+ "rounds": [
+  {
+   "seed": 101,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "annotation note=ticket-532"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "label owner=person51"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.5870967999999266
+    },
+    "B2": {
+     "alerts": [
+      "api-04",
+      "web-04"
+     ],
+     "seconds": 3.5062480000001415
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.504107899999781
+    },
+    "B3": {
+     "alerts": [
+      "api-03",
+      "api-04",
+      "db-03",
+      "web-01",
+      "web-04",
+      "web-06"
+     ],
+     "seconds": 6.396147199999632,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.181385300000329,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-04",
+      "web-04"
+     ],
+     "seconds": 2.5870967999999266
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.583860400000049,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-06",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 102,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "annotation note=ticket-786"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "limits.memory 24Mi"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.5882659999997486
+    },
+    "B2": {
+     "alerts": [
+      "web-06"
+     ],
+     "seconds": 5.767470400000093
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 7.20119109999996
+    },
+    "B3": {
+     "alerts": [
+      "api-04",
+      "db-01",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 7.183547099999487,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "EXPECTED",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 5.629756400000133,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-04",
+      "web-06"
+     ],
+     "seconds": 2.5882659999997486
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.371894499999598,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "db-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 103,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "limits.memory 32Mi"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "label owner=person6"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.228337499999725
+    },
+    "B2": {
+     "alerts": [
+      "api-01"
+     ],
+     "seconds": 4.356353300000137
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.542289299999993
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-04",
+      "db-02",
+      "db-04",
+      "web-01",
+      "web-03"
+     ],
+     "seconds": 3.7757071999999425,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 4.403888999999708,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "db-02"
+     ],
+     "seconds": 2.228337499999725
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 4.301411499999631,
+     "guard": [
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 104,
+   "events": [
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->5"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "image pause:3.9"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "image pause:3.8"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-06",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 1.8570432999999866
+    },
+    "B2": {
+     "alerts": [],
+     "seconds": 3.7758725999997296
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.915393799999947
+    },
+    "B3": {
+     "alerts": [
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-04",
+      "web-04",
+      "web-05"
+     ],
+     "seconds": 4.911285099999986,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-04",
+      "web-05"
+     ],
+     "seconds": 5.3647626000001765,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-04",
+      "db-04"
+     ],
+     "seconds": 1.8570432999999866
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.445395100000042,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 105,
+   "events": [
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "env DEBUG=79"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "limits.memory 32Mi"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.012623900000108
+    },
+    "B2": {
+     "alerts": [],
+     "seconds": 7.829987799999799
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.386925200000405
+    },
+    "B3": {
+     "alerts": [
+      "api-02",
+      "api-04",
+      "db-04",
+      "web-03",
+      "web-04",
+      "web-05"
+     ],
+     "seconds": 6.280610100000104,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "REAL",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-03",
+      "db-04",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 10.922750700000051,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-02",
+      "api-04"
+     ],
+     "seconds": 3.012623900000108
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 8.815838500000154,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "db-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 106,
+   "events": [
+    {
+     "scenario": "S2",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "image pause:3.8"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "image pause:3.7"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager ->5"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-06",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.4854669999999714
+    },
+    "B2": {
+     "alerts": [],
+     "seconds": 6.099058000000241
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.036131800000021
+    },
+    "B3": {
+     "alerts": [
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "web-01",
+      "web-04"
+     ],
+     "seconds": 7.337154299999838,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "EXPECTED",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "db-01": "REAL",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-04"
+     ],
+     "seconds": 9.045500199999879,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "db-01": "REAL",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-04",
+      "web-01"
+     ],
+     "seconds": 3.4854669999999714
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 8.194646699999794,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "db-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 107,
+   "events": [
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "env DEBUG=9"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "env DEBUG=10"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "fake manager ->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.719071100000292
+    },
+    "B2": {
+     "alerts": [],
+     "seconds": 6.143896499999755
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 9.764466000000539
+    },
+    "B3": {
+     "alerts": [
+      "api-02",
+      "api-04",
+      "db-04",
+      "web-02",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 8.710747200000696,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "REAL",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 8.004358899999716,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-04",
+      "web-05"
+     ],
+     "seconds": 3.719071100000292
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 7.0904601000002,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-06",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 108,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "annotation note=ticket-318"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "annotation note=ticket-886"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.1115746000004947
+    },
+    "B2": {
+     "alerts": [
+      "api-02",
+      "web-03"
+     ],
+     "seconds": 6.833900800000265
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.781252499999937
+    },
+    "B3": {
+     "alerts": [
+      "api-02",
+      "api-03",
+      "db-02",
+      "db-03",
+      "web-02",
+      "web-03"
+     ],
+     "seconds": 5.879348299999947,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "EXPECTED",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 6.919218600000022,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-02",
+      "web-03"
+     ],
+     "seconds": 3.1115746000004947
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-02",
+      "db-03",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-06"
+     ],
+     "seconds": 6.061916000000565,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 109,
+   "events": [
+    {
+     "scenario": "S2",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "env DEBUG=81"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "annotation note=ticket-247"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-06",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.4725905000004786
+    },
+    "B2": {
+     "alerts": [
+      "web-05"
+     ],
+     "seconds": 8.680204400000548
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 7.3560686000000715
+    },
+    "B3": {
+     "alerts": [
+      "api-02",
+      "db-02",
+      "db-03",
+      "web-01",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 6.799598900001001,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "REAL",
+      "api-03": "EXPECTED",
+      "api-04": "EXPECTED",
+      "web-01": "REAL",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 7.386219700000765,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "REAL",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "db-03",
+      "web-05"
+     ],
+     "seconds": 3.4725905000004786
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.66936380000061,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 110,
+   "events": [
+    {
+     "scenario": "S5",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "annotation note=ticket-583"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "env DEBUG=26"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.7702939000000697
+    },
+    "B2": {
+     "alerts": [
+      "db-04"
+     ],
+     "seconds": 4.909517099999903
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.796107800000755
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-03",
+      "db-02",
+      "db-04",
+      "web-04",
+      "web-06"
+     ],
+     "seconds": 5.591599000000315,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "EXPECTED",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-04",
+      "web-06"
+     ],
+     "seconds": 5.624358899999606,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "db-01": "REAL",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "db-04"
+     ],
+     "seconds": 2.7702939000000697
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.340071300000091,
+     "guard": [
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-06",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 111,
+   "events": [
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "annotation note=ticket-879"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "kubectl scale ->5"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "env DEBUG=44"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.289930299999469
+    },
+    "B2": {
+     "alerts": [
+      "api-01"
+     ],
+     "seconds": 6.541127399999823
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.656943099999808
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "db-03",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.033225799998945,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "EXPECTED",
+      "api-04": "EXPECTED",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-03",
+      "db-04",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.1557438999989245,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "db-03"
+     ],
+     "seconds": 2.289930299999469
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.143442999999934,
+     "guard": [
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-06",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 112,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "annotation note=ticket-724"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "limits.memory 32Mi"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-06",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.2321975000004386
+    },
+    "B2": {
+     "alerts": [
+      "db-01"
+     ],
+     "seconds": 5.554488400000082
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.5868569000003845
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-03",
+      "api-04",
+      "db-01",
+      "web-03",
+      "web-04"
+     ],
+     "seconds": 5.718416700000489,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-03",
+      "web-04"
+     ],
+     "seconds": 6.410481200000504,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "db-01": "REAL",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-04",
+      "db-01"
+     ],
+     "seconds": 3.2321975000004386
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.520630500000152,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 113,
+   "events": [
+    {
+     "scenario": "S2",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "image pause:3.7"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "annotation note=ticket-268"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager ->5"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.366707299999689
+    },
+    "B2": {
+     "alerts": [
+      "web-06"
+     ],
+     "seconds": 4.703693599999497
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.349569200000587
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-03",
+      "db-02",
+      "db-03",
+      "web-02",
+      "web-06"
+     ],
+     "seconds": 4.589018999999098,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "EXPECTED",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-06"
+     ],
+     "seconds": 5.142590299999938,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "web-01": "REAL",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "db-03",
+      "web-06"
+     ],
+     "seconds": 2.366707299999689
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 5.167052599999806,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

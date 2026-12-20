@@ -1,0 +1,2415 @@
+{
+ "meta": {
+  "started": "2026-12-19T13:53:54.968040+00:00",
+  "rounds": 13,
+  "tfdrift": "tfdrift, version 0.5.6",
+  "kubernetes": "v1.35.1"
+ },
+ "rule": {
+  "id": "kubernetes_deployment_v1.app::spec[0].replicas",
+  "hcl": "# in resource \"kubernetes_deployment_v1\" \"app\"\nlifecycle {\n  ignore_changes = [spec[0].replicas]\n}",
+  "instances_seen": [
+   "kubernetes_deployment_v1.app[\"web-01\"]",
+   "kubernetes_deployment_v1.app[\"web-04\"]"
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "label"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "env"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.4623492000000624
+    },
+    "B2": {
+     "alerts": [
+      "api-01"
+     ],
+     "seconds": 4.82603620000009
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.229152599999907
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 4.449968500000068,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.8986907000007704,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 2.4623492000000624,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.105044400000224,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 2,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "env"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "image"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.437350900000638
+    },
+    "B2": {
+     "alerts": [],
+     "seconds": 5.442902499999946
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.8172264999993786
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 3.607216000000335,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.0738450000008015,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 2.437350900000638,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.287671900000532,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 3,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "image"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "label"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 1.5177424000003157
+    },
+    "B2": {
+     "alerts": [
+      "api-02"
+     ],
+     "seconds": 4.2798342000005505
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.034057799999573
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 2.8173053000000436,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.072513500000241,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 1.5177424000003157,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.3725236000000223,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 4,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "label"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "env"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 1.844660499999918
+    },
+    "B2": {
+     "alerts": [
+      "api-01"
+     ],
+     "seconds": 3.583191199999419
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.4946749000000636
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 3.183729699999276,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.085502500000075,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 1.844660499999918,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.1762628999995286,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 5,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "env"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "image"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.7656256000000212
+    },
+    "B2": {
+     "alerts": [],
+     "seconds": 3.2375694000002113
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.808910699999615
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 4.0813969000000725,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.369744399999945,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 2.7656256000000212,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.893570999999611,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 6,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "image"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "label"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.0494215999997323
+    },
+    "B2": {
+     "alerts": [
+      "api-02"
+     ],
+     "seconds": 3.656736400000227
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.303435900000295
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 3.1036395999999513,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.3846285999998145,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 2.0494215999997323,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.5929739000002883,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 7,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "label"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "env"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.0574452000000747
+    },
+    "B2": {
+     "alerts": [
+      "api-01"
+     ],
+     "seconds": 3.615304799999649
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.635014799999226
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 3.5263573000001998,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.8329757999999856,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 2.0574452000000747,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.9550206000003527,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 8,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "env"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "image"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 1.0165620999996463
+    },
+    "B2": {
+     "alerts": [],
+     "seconds": 3.1299769000006563
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.6237075999997614
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 3.1914666999991823,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.829803399999946,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 1.0165620999996463,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.484708399999363,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 9,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "image"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "label"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.57049139999981
+    },
+    "B2": {
+     "alerts": [
+      "api-02"
+     ],
+     "seconds": 8.350627200000417
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.586741699999948
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 4.226314399999865,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.7658792000001995,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 2.57049139999981,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.835750700000062,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 10,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "label"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "env"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.920256600000357
+    },
+    "B2": {
+     "alerts": [
+      "api-01"
+     ],
+     "seconds": 7.5786863000002995
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.768528300000071
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 6.285885000000235,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.718574400000762,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 3.920256600000357,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.26846470000055,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 11,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "env"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "image"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.204434399999627
+    },
+    "B2": {
+     "alerts": [],
+     "seconds": 6.695667900000444
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.015795000000253
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 3.233991199999764,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.5059692999993786,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 2.204434399999627,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.4948494999989634,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 12,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "image"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "label"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 1.4358994000003804
+    },
+    "B2": {
+     "alerts": [
+      "api-02"
+     ],
+     "seconds": 2.819740100000672
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.7747284999995827
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 2.453965600000629,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.766141700000844,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 1.4358994000003804,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.8163999000007607,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "round": 13,
+   "events": [
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "label"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "env"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale 2->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager patch 2->5"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.1471529000000373
+    },
+    "B2": {
+     "alerts": [
+      "api-01"
+     ],
+     "seconds": 3.9481717000007848
+    },
+    "B2-norule": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.176295299999765
+    },
+    "B3": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 2.9629731999993965,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.3693215000002965,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "api-01",
+      "api-02"
+     ],
+     "seconds": 2.1471529000000373,
+     "hidden_by_rule": [
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ]
+    },
+    "B6": {
+     "alerts": [
+      "api-01",
+      "api-02",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.6530004000005647,
+     "guard": [
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}
