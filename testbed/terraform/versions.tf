@@ -10,6 +10,7 @@ terraform {
 }
 
 provider "kubernetes" {
-  config_path    = var.kubeconfig
-  config_context = var.kube_context
+  config_path = var.kubeconfig
+  # A non-default workspace is named after its Minikube profile, which is also its kubeconfig context.
+  config_context = terraform.workspace == "default" ? var.kube_context : terraform.workspace
 }

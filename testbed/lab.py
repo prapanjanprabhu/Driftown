@@ -16,8 +16,7 @@ POLICY = ROOT / "testbed" / "audit-policy.yaml"
 PROFILE = os.environ.get("DRIFTOWN_PROFILE", "driftown")
 CONTEXT = PROFILE
 if PROFILE != "driftown":
-    os.environ["TF_WORKSPACE"] = PROFILE
-    os.environ["TF_VAR_kube_context"] = PROFILE
+    os.environ["TF_WORKSPACE"] = PROFILE        # the workspace name is also the kubeconfig context
 
 
 def kubectl(*args: str, input: str | None = None, check: bool = True) -> str:
