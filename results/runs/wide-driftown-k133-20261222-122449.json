@@ -1,0 +1,5624 @@
+{
+ "meta": {
+  "started": "2026-12-22T06:54:49.967871+00:00",
+  "profile": "driftown-k133",
+  "kubernetes": "v1.33.1",
+  "seed": 100,
+  "experiment": 3,
+  "scenarios": "S1-S10",
+  "tfdrift": "tfdrift, version 0.5.6"
+ },
+ "rules": [
+  {
+   "id": "kubernetes_deployment_v1.app::spec[0].replicas",
+   "hcl": "# in resource \"kubernetes_deployment_v1\" \"app\"\nlifecycle {\n  ignore_changes = [spec[0].replicas]\n}"
+  },
+  {
+   "id": "kubernetes_stateful_set_v1.db::spec[0].replicas",
+   "hcl": "# in resource \"kubernetes_stateful_set_v1\" \"db\"\nlifecycle {\n  ignore_changes = [spec[0].replicas]\n}"
+  }
+ ],
+ "rounds": [
+  {
+   "seed": 101,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "annotation note=ticket-532"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "label owner=person51"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "pod selector moved"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-94 added"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-73 added"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.360345500000221,
+     "cpu_s": 3.46875,
+     "peak_mb": 155.9921875
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-04",
+      "web-04"
+     ],
+     "seconds": 5.18116689999988,
+     "cpu_s": 5.171875,
+     "peak_mb": 211.42578125
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.449641700000029,
+     "cpu_s": 4.71875,
+     "peak_mb": 201.9296875
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-03",
+      "web-01",
+      "web-04",
+      "web-06"
+     ],
+     "seconds": 10.193917099999908,
+     "cpu_s": 7.84375,
+     "peak_mb": 155.9921875,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     },
+     "severities": {
+      "api-03": "MEDIUM",
+      "api-04": "LOW",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "MEDIUM",
+      "web-04": "LOW",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-03": "MEDIUM"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 10.225177700000131,
+     "cpu_s": 8.21875,
+     "peak_mb": 155.9921875,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "LOW",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "MEDIUM",
+      "web-04": "LOW",
+      "web-05": "MEDIUM",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-04",
+      "web-04"
+     ],
+     "seconds": 4.360345500000221,
+     "cpu_s": 3.46875,
+     "peak_mb": 155.9921875
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 7.885194000000411,
+     "cpu_s": 6.328125,
+     "peak_mb": 155.9921875,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-06",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 102,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "annotation note=ticket-786"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "limits.memory 24Mi"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-29 added"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-59 added"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.137523400000191,
+     "cpu_s": 3.1875,
+     "peak_mb": 158.8671875
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "web-06"
+     ],
+     "seconds": 5.027116900000237,
+     "cpu_s": 6.140625,
+     "peak_mb": 223.49609375
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.949783900000057,
+     "cpu_s": 7.046875,
+     "peak_mb": 213.63671875
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 7.2605068000002575,
+     "cpu_s": 8.40625,
+     "peak_mb": 158.8671875,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "EXPECTED",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-03": "MEDIUM",
+      "web-06": "LOW",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-01": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 6.890506900000219,
+     "cpu_s": 7.78125,
+     "peak_mb": 158.8671875,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-03": "MEDIUM",
+      "web-06": "LOW",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-01": "MEDIUM",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-04",
+      "web-06"
+     ],
+     "seconds": 2.137523400000191,
+     "cpu_s": 3.1875,
+     "peak_mb": 158.8671875
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.564541100000042,
+     "cpu_s": 4.984375,
+     "peak_mb": 158.8671875,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "db-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 103,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "limits.memory 32Mi"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "label owner=person6"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-63 added"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-90 added"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.919263300000239,
+     "cpu_s": 3.09375,
+     "peak_mb": 150.77734375
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01"
+     ],
+     "seconds": 4.614677699999902,
+     "cpu_s": 5.65625,
+     "peak_mb": 221.4921875
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.579971599999681,
+     "cpu_s": 5.375,
+     "peak_mb": 204.16796875
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-04",
+      "web-01",
+      "web-03"
+     ],
+     "seconds": 7.143937700000151,
+     "cpu_s": 6.578125,
+     "peak_mb": 150.77734375,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "LOW",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "MEDIUM",
+      "web-03": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-02": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 7.7798029000005045,
+     "cpu_s": 6.75,
+     "peak_mb": 150.77734375,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "LOW",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "MEDIUM",
+      "web-03": "MEDIUM",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-02": "MEDIUM",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "db-02"
+     ],
+     "seconds": 2.919263300000239,
+     "cpu_s": 3.09375,
+     "peak_mb": 150.77734375
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 5.394907900000362,
+     "cpu_s": 5.234375,
+     "peak_mb": 150.77734375,
+     "guard": [
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 104,
+   "events": [
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->5"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "image pause:3.9"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "image pause:3.8"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-06",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "pod selector moved"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "pod selector moved"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-55 added"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-96 added"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.3271058000000266,
+     "cpu_s": 2.25,
+     "peak_mb": 150.109375
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02"
+     ],
+     "seconds": 4.708513999999923,
+     "cpu_s": 4.4375,
+     "peak_mb": 208.0234375
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.5722538999998505,
+     "cpu_s": 4.625,
+     "peak_mb": 226.6796875
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-04",
+      "web-04",
+      "web-05"
+     ],
+     "seconds": 7.615037600000051,
+     "cpu_s": 7.0,
+     "peak_mb": 150.109375,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-03": "MEDIUM",
+      "api-04": "HIGH",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-04": "MEDIUM",
+      "web-05": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-01": "MEDIUM",
+      "db-04": "HIGH"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-04",
+      "web-05"
+     ],
+     "seconds": 9.031091099999685,
+     "cpu_s": 6.9375,
+     "peak_mb": 150.109375,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "HIGH",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "MEDIUM",
+      "web-04": "MEDIUM",
+      "web-05": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-01": "MEDIUM",
+      "db-03": "MEDIUM",
+      "db-04": "HIGH"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-04",
+      "db-04"
+     ],
+     "seconds": 2.3271058000000266,
+     "cpu_s": 2.25,
+     "peak_mb": 150.109375
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.880152700000053,
+     "cpu_s": 5.0,
+     "peak_mb": 150.109375,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 105,
+   "events": [
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "env DEBUG=79"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "limits.memory 32Mi"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-18 added"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-37 added"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "pod selector moved"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.4806492000002436,
+     "cpu_s": 2.71875,
+     "peak_mb": 153.0390625
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02"
+     ],
+     "seconds": 5.915259700000206,
+     "cpu_s": 5.78125,
+     "peak_mb": 210.57421875
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.423153300000195,
+     "cpu_s": 6.015625,
+     "peak_mb": 221.046875
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-02",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-04",
+      "web-03",
+      "web-04",
+      "web-05"
+     ],
+     "seconds": 7.320484100000158,
+     "cpu_s": 6.4375,
+     "peak_mb": 153.0390625,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "REAL",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-02": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-03": "MEDIUM",
+      "web-04": "MEDIUM",
+      "web-05": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-03",
+      "db-04",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 7.4456872000005205,
+     "cpu_s": 6.109375,
+     "peak_mb": 153.0390625,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-03": "MEDIUM",
+      "web-04": "MEDIUM",
+      "web-05": "MEDIUM",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-02",
+      "api-04"
+     ],
+     "seconds": 2.4806492000002436,
+     "cpu_s": 2.71875,
+     "peak_mb": 153.0390625
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.075226000000384,
+     "cpu_s": 5.671875,
+     "peak_mb": 153.0390625,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "db-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 106,
+   "events": [
+    {
+     "scenario": "S2",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "image pause:3.8"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "image pause:3.7"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager ->5"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-06",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-52 added"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-94 added"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.4580744999998387,
+     "cpu_s": 2.65625,
+     "peak_mb": 149.72265625
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02"
+     ],
+     "seconds": 4.762091699999928,
+     "cpu_s": 4.890625,
+     "peak_mb": 220.4609375
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.9202703999999358,
+     "cpu_s": 5.0,
+     "peak_mb": 213.0703125
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "web-01",
+      "web-04"
+     ],
+     "seconds": 6.577326399999947,
+     "cpu_s": 6.359375,
+     "peak_mb": 149.72265625,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "EXPECTED",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "REAL",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     },
+     "severities": {
+      "api-04": "HIGH",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "HIGH",
+      "web-04": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-01": "MEDIUM",
+      "db-02": "MEDIUM",
+      "db-03": "MEDIUM"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-04"
+     ],
+     "seconds": 6.281453699999474,
+     "cpu_s": 6.34375,
+     "peak_mb": 149.72265625,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "REAL",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "HIGH",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "HIGH",
+      "web-04": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-01": "MEDIUM",
+      "db-02": "MEDIUM",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-04",
+      "web-01"
+     ],
+     "seconds": 2.4580744999998387,
+     "cpu_s": 2.65625,
+     "peak_mb": 149.72265625
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 5.505847200000062,
+     "cpu_s": 5.234375,
+     "peak_mb": 149.72265625,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "db-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 107,
+   "events": [
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "env DEBUG=9"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "env DEBUG=10"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "fake manager ->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-22 added"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-52 added"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "pod selector moved"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "pod selector moved"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.736142199999904,
+     "cpu_s": 3.78125,
+     "peak_mb": 158.41015625
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02"
+     ],
+     "seconds": 6.669818700000178,
+     "cpu_s": 7.078125,
+     "peak_mb": 217.21484375
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.382601799999975,
+     "cpu_s": 7.234375,
+     "peak_mb": 225.75390625
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-02",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-04",
+      "web-02",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 8.039592699999957,
+     "cpu_s": 8.203125,
+     "peak_mb": 158.41015625,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "REAL",
+      "api-03": "EXPECTED",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-02": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-05": "MEDIUM",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 9.776928400000088,
+     "cpu_s": 9.296875,
+     "peak_mb": 158.41015625,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-04": "MEDIUM",
+      "web-05": "MEDIUM",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-04",
+      "web-05"
+     ],
+     "seconds": 3.736142199999904,
+     "cpu_s": 3.78125,
+     "peak_mb": 158.41015625
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 7.755985999999666,
+     "cpu_s": 8.078125,
+     "peak_mb": 158.41015625,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-06",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 108,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "annotation note=ticket-318"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "annotation note=ticket-886"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "pod selector moved"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-48 added"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-98 added"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.1814524999999776,
+     "cpu_s": 4.171875,
+     "peak_mb": 160.38671875
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-02",
+      "web-03"
+     ],
+     "seconds": 6.144597599999997,
+     "cpu_s": 6.96875,
+     "peak_mb": 224.40234375
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 3.0820246000002953,
+     "cpu_s": 4.421875,
+     "peak_mb": 224.2265625
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-02",
+      "api-03",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "web-02",
+      "web-03"
+     ],
+     "seconds": 5.63184420000016,
+     "cpu_s": 7.390625,
+     "peak_mb": 160.38671875,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "EXPECTED",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     },
+     "severities": {
+      "api-02": "LOW",
+      "api-03": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-03": "LOW",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-02": "MEDIUM",
+      "db-03": "MEDIUM"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 7.095219499999985,
+     "cpu_s": 8.03125,
+     "peak_mb": 160.38671875,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "REAL",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "LOW",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-03": "LOW",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-02": "MEDIUM",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-02",
+      "web-03"
+     ],
+     "seconds": 3.1814524999999776,
+     "cpu_s": 4.171875,
+     "peak_mb": 160.38671875
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-06"
+     ],
+     "seconds": 6.018615200000113,
+     "cpu_s": 6.578125,
+     "peak_mb": 160.38671875,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 109,
+   "events": [
+    {
+     "scenario": "S2",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "env DEBUG=81"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "annotation note=ticket-247"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-06",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-45 added"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "pod selector moved"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-52 added"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.304468899999847,
+     "cpu_s": 3.03125,
+     "peak_mb": 163.390625
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "web-05"
+     ],
+     "seconds": 6.877354900000228,
+     "cpu_s": 7.609375,
+     "peak_mb": 222.4375
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.382762300000195,
+     "cpu_s": 6.046875,
+     "peak_mb": 219.07421875
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-02",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "web-01",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 6.1155549000000065,
+     "cpu_s": 6.984375,
+     "peak_mb": 163.390625,
+     "verdicts": {
+      "api-01": "EXPECTED",
+      "api-02": "REAL",
+      "api-03": "EXPECTED",
+      "api-04": "EXPECTED",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     },
+     "severities": {
+      "api-02": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-05": "LOW",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-02": "MEDIUM",
+      "db-03": "MEDIUM"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-05"
+     ],
+     "seconds": 9.472229999999854,
+     "cpu_s": 9.671875,
+     "peak_mb": 163.390625,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "REAL",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-05": "LOW",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-02": "MEDIUM",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "db-03",
+      "web-05"
+     ],
+     "seconds": 2.304468899999847,
+     "cpu_s": 3.03125,
+     "peak_mb": 163.390625
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 7.407842399999936,
+     "cpu_s": 8.296875,
+     "peak_mb": 163.390625,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 110,
+   "events": [
+    {
+     "scenario": "S5",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S3",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "annotation note=ticket-583"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->3"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "env DEBUG=26"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "hpa min 2->4"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "pod selector moved"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-48 added"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-67 added"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.048434300000281,
+     "cpu_s": 4.21875,
+     "peak_mb": 163.6328125
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "db-04"
+     ],
+     "seconds": 6.9446468000001005,
+     "cpu_s": 7.40625,
+     "peak_mb": 226.73046875
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 6.376395100000082,
+     "cpu_s": 7.359375,
+     "peak_mb": 225.8359375
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-03",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-04",
+      "web-04",
+      "web-06"
+     ],
+     "seconds": 9.154911000000084,
+     "cpu_s": 9.90625,
+     "peak_mb": 163.6328125,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "EXPECTED",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "EXPECTED",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-04": "MEDIUM",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-02": "MEDIUM",
+      "db-04": "LOW"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-04",
+      "web-06"
+     ],
+     "seconds": 10.47465050000028,
+     "cpu_s": 10.171875,
+     "peak_mb": 163.6328125,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "EXPECTED",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "REAL",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-04": "MEDIUM",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-01": "MEDIUM",
+      "db-02": "MEDIUM",
+      "db-03": "MEDIUM",
+      "db-04": "LOW"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "db-04"
+     ],
+     "seconds": 4.048434300000281,
+     "cpu_s": 4.21875,
+     "peak_mb": 163.6328125
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 8.400652800000444,
+     "cpu_s": 8.40625,
+     "peak_mb": 163.6328125,
+     "guard": [
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-06",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 111,
+   "events": [
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S4",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "annotation note=ticket-879"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "kubectl scale ->5"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "env DEBUG=44"
+    },
+    {
+     "scenario": "S3",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "fake manager ->6"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S1",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-02",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-05",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-35 added"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-6 added"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "pod selector moved"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.454135199999655,
+     "cpu_s": 2.265625,
+     "peak_mb": 156.109375
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01"
+     ],
+     "seconds": 5.022518400000081,
+     "cpu_s": 6.03125,
+     "peak_mb": 213.6640625
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 9.25400239999999,
+     "cpu_s": 8.046875,
+     "peak_mb": 206.94140625
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-05",
+      "api-06",
+      "db-03",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 12.595055199999479,
+     "cpu_s": 10.09375,
+     "peak_mb": 156.109375,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "EXPECTED",
+      "api-04": "EXPECTED",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     },
+     "severities": {
+      "api-01": "LOW",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-03": "MEDIUM",
+      "web-04": "MEDIUM",
+      "web-05": "MEDIUM",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-03": "MEDIUM"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-03",
+      "db-04",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 10.314025699999547,
+     "cpu_s": 10.140625,
+     "peak_mb": 156.109375,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "REAL",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "EXPECTED",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "LOW",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-03": "MEDIUM",
+      "web-04": "MEDIUM",
+      "web-05": "MEDIUM",
+      "web-06": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "db-03"
+     ],
+     "seconds": 2.454135199999655,
+     "cpu_s": 2.265625,
+     "peak_mb": 156.109375
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 8.457858799999485,
+     "cpu_s": 8.015625,
+     "peak_mb": 156.109375,
+     "guard": [
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-05",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-06",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 112,
+   "events": [
+    {
+     "scenario": "S4",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "db-01",
+     "truth": "real",
+     "detail": "annotation note=ticket-724"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S4",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "fake manager ->3"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "limits.memory 32Mi"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-01",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-02",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-06",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-04",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->7"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-03",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->8"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "pod selector moved"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-73 added"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-46 added"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 12.664593299999979,
+     "cpu_s": 5.359375,
+     "peak_mb": 152.36328125
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "db-01"
+     ],
+     "seconds": 8.266077300000688,
+     "cpu_s": 8.546875,
+     "peak_mb": 216.546875
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 11.727755699999761,
+     "cpu_s": 8.515625,
+     "peak_mb": 225.0546875
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "web-03",
+      "web-04"
+     ],
+     "seconds": 20.562495000000126,
+     "cpu_s": 13.296875,
+     "peak_mb": 152.36328125,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "REAL",
+      "db-02": "EXPECTED",
+      "db-03": "EXPECTED",
+      "db-04": "EXPECTED"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-03": "MEDIUM",
+      "web-04": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-01": "LOW"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-03",
+      "web-04"
+     ],
+     "seconds": 20.25216360000013,
+     "cpu_s": 12.734375,
+     "peak_mb": 152.36328125,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "EXPECTED",
+      "web-03": "REAL",
+      "web-04": "REAL",
+      "web-05": "EXPECTED",
+      "web-06": "EXPECTED",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "REAL",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-03": "MEDIUM",
+      "web-04": "MEDIUM",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-01": "LOW",
+      "db-02": "MEDIUM",
+      "db-03": "MEDIUM",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-04",
+      "db-01"
+     ],
+     "seconds": 12.664593299999979,
+     "cpu_s": 5.359375,
+     "peak_mb": 152.36328125
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 17.21262099999967,
+     "cpu_s": 10.03125,
+     "peak_mb": 152.36328125,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-06",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-04",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "seed": 113,
+   "events": [
+    {
+     "scenario": "S2",
+     "target": "db-03",
+     "truth": "real",
+     "detail": "image pause:3.7"
+    },
+    {
+     "scenario": "S4",
+     "target": "web-01",
+     "truth": "real",
+     "detail": "fake manager ->4"
+    },
+    {
+     "scenario": "S2",
+     "target": "web-06",
+     "truth": "real",
+     "detail": "annotation note=ticket-268"
+    },
+    {
+     "scenario": "S5",
+     "target": "db-04",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->5"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-03",
+     "truth": "real",
+     "detail": "kubectl scale ->4"
+    },
+    {
+     "scenario": "S3",
+     "target": "api-01",
+     "truth": "real",
+     "detail": "kubectl scale ->3"
+    },
+    {
+     "scenario": "S4",
+     "target": "api-04",
+     "truth": "real",
+     "detail": "fake manager ->5"
+    },
+    {
+     "scenario": "S5",
+     "target": "api-02",
+     "truth": "real",
+     "detail": "fake manager + impersonation ->4"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-04",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S1",
+     "target": "web-05",
+     "truth": "expected",
+     "detail": "hpa min 2->3"
+    },
+    {
+     "scenario": "S7",
+     "target": "web-03",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S7",
+     "target": "db-01",
+     "truth": "expected",
+     "detail": "person scaled to 3, then the HPA set 5"
+    },
+    {
+     "scenario": "S6",
+     "target": "web-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S6",
+     "target": "db-02",
+     "truth": "real",
+     "detail": "hpa ->4, then kubectl scale ->6"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-01",
+     "truth": "real",
+     "detail": "subject mallory-77 added"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-01",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S9",
+     "target": "NetworkPolicy/np-02",
+     "truth": "real",
+     "detail": "ingress opened to all"
+    },
+    {
+     "scenario": "S10",
+     "target": "RoleBinding/rb-02",
+     "truth": "real",
+     "detail": "subject mallory-69 added"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-05",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    },
+    {
+     "scenario": "S8",
+     "target": "api-06",
+     "truth": "real",
+     "detail": "kubectl scale ->0"
+    }
+   ],
+   "methods": {
+    "B1": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 2.215700900000229,
+     "cpu_s": 2.78125,
+     "peak_mb": 170.8125
+    },
+    "B2": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "web-06"
+     ],
+     "seconds": 5.382166899999902,
+     "cpu_s": 7.171875,
+     "peak_mb": 228.109375
+    },
+    "B2-norule": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-04",
+      "web-05",
+      "web-06"
+     ],
+     "seconds": 4.556966799999827,
+     "cpu_s": 6.296875,
+     "peak_mb": 232.55078125
+    },
+    "B3": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-03",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "web-02",
+      "web-06"
+     ],
+     "seconds": 6.138119800000823,
+     "cpu_s": 7.015625,
+     "peak_mb": 170.8125,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "EXPECTED",
+      "api-03": "REAL",
+      "api-04": "EXPECTED",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "EXPECTED",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "EXPECTED"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-06": "LOW",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-02": "MEDIUM",
+      "db-03": "HIGH"
+     }
+    },
+    "B4": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-06"
+     ],
+     "seconds": 7.941278500000408,
+     "cpu_s": 8.671875,
+     "peak_mb": 170.8125,
+     "verdicts": {
+      "api-01": "REAL",
+      "api-02": "REAL",
+      "api-03": "REAL",
+      "api-04": "REAL",
+      "api-05": "NEEDS_REVIEW",
+      "api-06": "NEEDS_REVIEW",
+      "web-01": "REAL",
+      "web-02": "REAL",
+      "web-03": "EXPECTED",
+      "web-04": "EXPECTED",
+      "web-05": "EXPECTED",
+      "web-06": "REAL",
+      "NetworkPolicy/np-01": "REAL",
+      "NetworkPolicy/np-02": "REAL",
+      "RoleBinding/rb-01": "REAL",
+      "RoleBinding/rb-02": "REAL",
+      "db-01": "EXPECTED",
+      "db-02": "REAL",
+      "db-03": "REAL",
+      "db-04": "REAL"
+     },
+     "severities": {
+      "api-01": "MEDIUM",
+      "api-02": "MEDIUM",
+      "api-03": "MEDIUM",
+      "api-04": "MEDIUM",
+      "api-05": "MEDIUM",
+      "api-06": "MEDIUM",
+      "web-01": "MEDIUM",
+      "web-02": "MEDIUM",
+      "web-06": "LOW",
+      "NetworkPolicy/np-01": "HIGH",
+      "NetworkPolicy/np-02": "HIGH",
+      "RoleBinding/rb-01": "CRITICAL",
+      "RoleBinding/rb-02": "CRITICAL",
+      "db-02": "MEDIUM",
+      "db-03": "HIGH",
+      "db-04": "MEDIUM"
+     }
+    },
+    "B5": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "db-03",
+      "web-06"
+     ],
+     "seconds": 2.215700900000229,
+     "cpu_s": 2.78125,
+     "peak_mb": 170.8125
+    },
+    "B6": {
+     "alerts": [
+      "NetworkPolicy/np-01",
+      "NetworkPolicy/np-02",
+      "RoleBinding/rb-01",
+      "RoleBinding/rb-02",
+      "api-01",
+      "api-02",
+      "api-03",
+      "api-04",
+      "api-05",
+      "api-06",
+      "db-01",
+      "db-02",
+      "db-03",
+      "db-04",
+      "web-01",
+      "web-02",
+      "web-03",
+      "web-06"
+     ],
+     "seconds": 6.174722100000508,
+     "cpu_s": 6.65625,
+     "peak_mb": 170.8125,
+     "guard": [
+      [
+       "foreign-write",
+       "api-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-03",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-05",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "api-06",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "db-04",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-01",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-02",
+       "minikube-user"
+      ],
+      [
+       "foreign-write",
+       "web-03",
+       "minikube-user"
+      ],
+      [
+       "owner-changed",
+       "api-01",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "api-03",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "db-02",
+       "kubectl.EXE"
+      ],
+      [
+       "owner-changed",
+       "web-02",
+       "kubectl.EXE"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}
