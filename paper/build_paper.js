@@ -77,12 +77,30 @@ const e3 = N[E3], b1 = r(E3, "B1"), b2 = r(E3, "B2"), b3 = r(E3, "B3"), b4 = r(E
 const sevCounts = b4.alerts_by_severity || {};
 const k = (m) => N[E3].meta;
 
+
+// Two author columns, as in IEEE conference papers: student on the left, guide on the right.
+function authorBlock() {
+  const line = (t, o = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [run(t, { size: o.size || 20, italics: o.italics })] });
+  const cell = (lines) => new TableCell({
+    width: { size: 5040, type: WidthType.DXA },
+    borders: { top: none, bottom: none, left: none, right: none },
+    margins: { top: 40, bottom: 120, left: 60, right: 60 },
+    children: lines.map(([t, o]) => line(t, o)),
+  });
+  return new Table({
+    width: { size: 10080, type: WidthType.DXA }, columnWidths: [5040, 5040],
+    borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none },
+    rows: [new TableRow({ children: [
+      cell([["Pon Prapanjan Prabhu", { size: 22 }], ["Student, Department of Artificial Intelligence and Data Science", { italics: true }], ["Ramco Institute of Technology", { italics: true }], ["Rajapalayam, India", { italics: true }]]),
+      cell([["Dr. M. Kaliappan", { size: 22 }], ["Professor (Project Guide)", { italics: true }], ["Ramco Institute of Technology", { italics: true }], ["Rajapalayam, India", { italics: true }]]),
+    ] })],
+  });
+}
+
 // ---------- content ----------
 const title = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [run("DriftOwn: Ownership-Aware Drift Detection for Terraform-Managed Kubernetes Clusters", { size: 40 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [run("Prapanjan Prabhu", { size: 22 }), run("   and   ", { size: 22, italics: true }), run("M. Kaliappan", { size: 22 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [run("Department of Artificial Intelligence and Data Science (student); M. Kaliappan, Professor (guide)", { size: 18, italics: true })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: [run("Ramco Institute of Technology, Rajapalayam, India", { size: 18, italics: true })] }),
+  authorBlock(),
 ];
 
 const abstract = [
