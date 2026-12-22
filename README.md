@@ -218,4 +218,4 @@ results/       raw runs, metrics.csv, tables.md
 
 ## License
 
-Not yet chosen. (tfdrift is Apache-2.0; no tfdrift code is included.)
+MIT, see [LICENSE](LICENSE). (tfdrift is Apache-2.0; no tfdrift code is included.)
