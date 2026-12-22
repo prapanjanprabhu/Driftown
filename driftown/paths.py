@@ -21,6 +21,10 @@ for _tf, _kind in {
     "config_map": ("", "ConfigMap", "configmaps"),
     "secret": ("", "Secret", "secrets"),
     "namespace": ("", "Namespace", "namespaces"),
+    "role": ("rbac.authorization.k8s.io", "Role", "roles"),
+    "role_binding": ("rbac.authorization.k8s.io", "RoleBinding", "rolebindings"),
+    "cluster_role_binding": ("rbac.authorization.k8s.io", "ClusterRoleBinding", "clusterrolebindings"),
+    "network_policy": ("networking.k8s.io", "NetworkPolicy", "networkpolicies"),
 }.items():
     RESOURCE_KINDS[f"kubernetes_{_tf}"] = _kind
     RESOURCE_KINDS[f"kubernetes_{_tf}_v1"] = _kind
@@ -36,6 +40,11 @@ LIST_BLOCKS: dict[str, tuple[str, tuple[str, ...]]] = {
     "volume_mount": ("volumeMounts", ("mountPath",)),
     "image_pull_secrets": ("imagePullSecrets", ("name",)),
     "toleration": ("tolerations", ()),
+    # RBAC and network policy lists are atomic in managedFields: the whole list is one field.
+    "subject": ("subjects", ()),
+    "rule": ("rules", ()),
+    "ingress": ("ingress", ()),
+    "egress": ("egress", ()),
 }
 # Ports of a Service are keyed by port and protocol, not containerPort.
 SERVICE_PORT_KEY = ("port", "protocol")

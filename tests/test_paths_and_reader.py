@@ -34,3 +34,25 @@ def test_camel_and_tf_path():
     assert paths.camel("cluster_ip") == "clusterIP"
     assert paths.camel("revision_history_limit") == "revisionHistoryLimit"
     assert paths.tf_path_str(["spec", 0, "replicas"]) == "spec[0].replicas"
+
+
+def test_rolebinding_and_networkpolicy_kinds():
+    assert paths.kind_info("RoleBinding") == ("rbac.authorization.k8s.io", "rolebindings")
+    assert paths.kind_info("NetworkPolicy") == ("networking.k8s.io", "networkpolicies")
+
+
+def test_rolebinding_subjects_are_one_atomic_field():
+    root = {"role_ref": [{"kind": "Role", "name": "reader"}],
+            "subject": [{"kind": "User", "name": "dev-01"}, {"kind": "User", "name": "mallory"}]}
+    assert paths.to_k8s(["subject", 1, "name"], root) == ["f:subjects"]
+    assert paths.to_k8s(["role_ref", 0, "name"], root) == ["f:roleRef", "f:name"]
+
+
+def test_networkpolicy_selector_and_ingress():
+    root = {"spec": [{"pod_selector": [{"match_labels": {"app": "web-01"}}],
+                      "ingress": [{"from": [{"pod_selector": [{"match_labels": {"app": "api-01"}}]}]}],
+                      "policy_types": ["Ingress"]}]}
+    assert paths.to_k8s(["spec", 0, "pod_selector", 0, "match_labels", "app"], root) == \
+        ["f:spec", "f:podSelector", "f:matchLabels", "f:app"]
+    assert paths.to_k8s(["spec", 0, "ingress", 0, "from", 0], root) == ["f:spec", "f:ingress"]
+    assert paths.to_k8s(["spec", 0, "policy_types"], root) == ["f:spec", "f:policyTypes"]
