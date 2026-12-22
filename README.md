@@ -138,7 +138,7 @@ memory (psutil, every 50 ms), security recall and severity-as-expected for S9 an
 
 ## Results
 
-Seeded, 13 rounds each, Kubernetes v1.35.1 on Minikube. Full tables (per scenario, resources, security,
+Seeded, 13 rounds each, Kubernetes v1.35.1 on Minikube (tables below); v1.33.1 gave the same results. Full tables (per scenario, resources, security,
 consistency) are in `results/*-tables.md`; raw runs are in `results/runs/`.
 
 **Experiment 3 (S1-S10, 260 events: 208 real, 52 expected)**
@@ -174,7 +174,7 @@ consistency) are in `results/*-tables.md`; raw runs are in `results/runs/`.
 | B5 | 26 | 0 | 52 | 1.000 | 0.333 | 0.500 | 0.75 |
 | B6 | 78 | 0 | 0 | 1.000 | 1.000 | 1.000 | 0.25 |
 
-Experiment 2 on Kubernetes v1.33.1 gave the same pattern (B4 F1 1.000). Experiment 3 was run on v1.35.1 only.
+Experiments 2 and 3 were also run on Kubernetes v1.33.1 (`results/*k133*`) and gave the same pattern (B4 F1 1.000; every method's F1 matches v1.35.1).
 
 B6 shows false alerts in S7 because of its design: the guard reports every foreign write, even if the
 HPA overwrote it later, while B4 reports the final owner of the field.
@@ -185,7 +185,7 @@ They were replaced because the Minikube clock is 1-2 s behind the host.
 ## Limits, stated plainly
 
 * **One local cluster, small workloads.** Deployments, StatefulSets, RoleBindings and NetworkPolicies on
-  Minikube. Experiment 3 ran on one Kubernetes version. Nothing is claimed for scale or managed cloud clusters.
+  Minikube, on two Kubernetes versions (v1.35.1 and v1.33.1). Nothing is claimed for scale or managed cloud clusters.
 * **The scenarios are scripted and the labels are known by construction.** The numbers show how the methods
   behave on these ten scenarios. They are not a measure of real-world precision.
 * **No ArgoCD or other GitOps tool, no repair step.** DriftOwn is read-only by design.
