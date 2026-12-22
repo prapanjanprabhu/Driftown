@@ -18,7 +18,6 @@ Everything it does is read-only.
 > range of scenarios and more metrics (reliability, consistency, resource use, security). This project
 > addresses those two points for Terraform-managed Kubernetes drift: ten scenarios (S1-S10) and added metrics.
 > tfdrift (arXiv:2608.18173, Apache-2.0) is used only as a baseline; no tfdrift code is included.
-> The IEEE-style paper is built by `paper/build_paper.js` from the result files.
 
 ## How it works
 
@@ -209,7 +208,6 @@ driftown/      drift_reader  owner_finder  audit  approved  classifier  severity
 config/        approved-owners.yaml
 testbed/       Minikube + Terraform lab, audit policy
 experiments/   scenarios*  run  run_ext  run_wide  meter  evaluate  tfdrift-b2*.yml
-paper/         export_numbers.py  make_figures.py  build_paper.js  (IEEE-style paper from the result files)
 tests/         about 57 tests; fixtures captured from the real cluster
 results/       raw runs, metrics.csv, tables.md
 ```

@@ -21,4 +21,4 @@ results/raw/
 # Editors
 .vscode/
 .idea/
-paper/node_modules/
+paper/
