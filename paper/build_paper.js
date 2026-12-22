@@ -92,7 +92,7 @@ function authorBlock() {
     borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none },
     rows: [new TableRow({ children: [
       cell([["Pon Prapanjan Prabhu", { size: 22 }], ["Student, Department of Artificial Intelligence and Data Science", { italics: true }], ["Ramco Institute of Technology", { italics: true }], ["Rajapalayam, India", { italics: true }]]),
-      cell([["Dr. M. Kaliappan", { size: 22 }], ["Professor (Project Guide)", { italics: true }], ["Ramco Institute of Technology", { italics: true }], ["Rajapalayam, India", { italics: true }]]),
+      cell([["Dr. M. Kaliappan", { size: 22 }], ["Professor (Project Guide), Department of Artificial Intelligence and Data Science", { italics: true }], ["Ramco Institute of Technology", { italics: true }], ["Rajapalayam, India", { italics: true }]]),
     ] })],
   });
 }
