@@ -12,7 +12,7 @@ dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-experiments = ["psutil>=5.9"]
+experiments = ["psutil>=5.9", "matplotlib>=3.8"]
 
 [project.scripts]
 driftown = "driftown.cli:main"
