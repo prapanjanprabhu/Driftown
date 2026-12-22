@@ -80,12 +80,29 @@ def heatmap(data: dict, key: str) -> None:
     fig.savefig(FIG / "fig3_scenarios.png", dpi=300, bbox_inches="tight", pad_inches=0.03)
 
 
+def resources(data: dict, key: str) -> None:
+    """CPU time and peak memory of one scan, per method (experiment 3)."""
+    rows = data[key]["rows"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 1.8))
+    cols = [DARK if m == "B4" else GREY for m in METHODS]
+    a.bar(METHODS, [rows[m]["cpu_mean"] for m in METHODS], color=cols, width=0.7)
+    a.set_title("CPU time per scan (s)", fontsize=7)
+    b.bar(METHODS, [rows[m]["peak_mb_mean"] for m in METHODS], color=cols, width=0.7)
+    b.set_title("Peak memory (MB)", fontsize=7)
+    for ax in (a, b):
+        ax.tick_params(labelsize=6.5, length=2)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(FIG / "fig4_resources.png", dpi=300, bbox_inches="tight", pad_inches=0.03)
+
+
 def main() -> int:
     data = json.loads((HERE / "numbers.json").read_text(encoding="utf-8"))
     key = sys.argv[1] if len(sys.argv) > 1 else ("exp3_k135" if "exp3_k135" in data else "exp2_k135")
     pipeline()
     scores(data, key)
     heatmap(data, key)
+    resources(data, key)
     print("figures from", key, "->", FIG)
     return 0
 
