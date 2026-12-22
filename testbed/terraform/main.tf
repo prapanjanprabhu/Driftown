@@ -6,6 +6,7 @@ locals {
   api  = toset([for i in range(1, var.api_count + 1) : format("api-%02d", i)])
   apps = setunion(local.web, local.api)
   db   = toset([for i in range(1, var.statefulset_count + 1) : format("db-%02d", i)])
+  pol  = toset([for i in range(1, var.policy_count + 1) : format("%02d", i)])
 }
 
 resource "kubernetes_namespace_v1" "lab" {
@@ -136,4 +137,66 @@ resource "kubernetes_stateful_set_v1" "db" {
   }
 
   wait_for_rollout = false
+}
+
+# Access and network policy objects for experiment 3 (security scenarios).
+resource "kubernetes_role_v1" "reader" {
+  count = var.policy_count > 0 ? 1 : 0
+
+  metadata {
+    name      = "reader"
+    namespace = kubernetes_namespace_v1.lab.metadata[0].name
+  }
+
+  rule {
+    api_groups = [""]
+    resources  = ["pods"]
+    verbs      = ["get", "list"]
+  }
+}
+
+resource "kubernetes_role_binding_v1" "rb" {
+  for_each = local.pol
+
+  metadata {
+    name      = "rb-${each.key}"
+    namespace = kubernetes_namespace_v1.lab.metadata[0].name
+  }
+
+  role_ref {
+    api_group = "rbac.authorization.k8s.io"
+    kind      = "Role"
+    name      = kubernetes_role_v1.reader[0].metadata[0].name
+  }
+
+  subject {
+    kind      = "User"
+    name      = "dev-${each.key}"
+    api_group = "rbac.authorization.k8s.io"
+  }
+}
+
+resource "kubernetes_network_policy_v1" "np" {
+  for_each = local.pol
+
+  metadata {
+    name      = "np-${each.key}"
+    namespace = kubernetes_namespace_v1.lab.metadata[0].name
+  }
+
+  spec {
+    pod_selector {
+      match_labels = { app = "web-${each.key}" }
+    }
+
+    policy_types = ["Ingress"]
+
+    ingress {
+      from {
+        pod_selector {
+          match_labels = { app = "api-01" }
+        }
+      }
+    }
+  }
 }

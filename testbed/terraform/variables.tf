@@ -45,3 +45,9 @@ variable "statefulset_count" {
   type        = number
   default     = 0
 }
+
+variable "policy_count" {
+  description = "Number of RoleBindings (rb-01...) and NetworkPolicies (np-01...). 0 keeps the lab free of them; experiment 3 sets 2."
+  type        = number
+  default     = 0
+}

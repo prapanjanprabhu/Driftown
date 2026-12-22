@@ -18,3 +18,11 @@ output "base_replicas" {
 output "statefulsets" {
   value = sort(tolist(local.db))
 }
+
+output "rolebindings" {
+  value = sort([for k in local.pol : "rb-${k}"])
+}
+
+output "networkpolicies" {
+  value = sort([for k in local.pol : "np-${k}"])
+}

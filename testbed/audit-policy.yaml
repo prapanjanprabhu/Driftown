@@ -1,6 +1,6 @@
 # Kubernetes API audit policy for the DriftOwn testbed.
-# Records who wrote to Deployments and StatefulSets and their scale subresource, with the
-# request body, so DriftOwn can check the real identity behind each change.
+# Records who wrote to Deployments, StatefulSets (and their scale subresource), RoleBindings
+# and NetworkPolicies, with the request body, so DriftOwn can check the real identity behind each change.
 apiVersion: audit.k8s.io/v1
 kind: Policy
 omitStages:
@@ -16,4 +16,8 @@ rules:
     resources:
       - group: apps
         resources: ["deployments", "deployments/scale", "statefulsets", "statefulsets/scale"]
+      - group: rbac.authorization.k8s.io
+        resources: ["rolebindings", "roles"]
+      - group: networking.k8s.io
+        resources: ["networkpolicies"]
   - level: None
