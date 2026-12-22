@@ -3,6 +3,11 @@ with CPU and memory measured for every method.
 
     python -m experiments.run_wide --rounds 13 --seed 100
 
+Export the Terraform variables from the shell first (Windows upper-cases names set from Python, and
+Terraform variable names are case-sensitive):
+
+    export TF_VAR_statefulset_count=4 TF_VAR_api_count=6 TF_VAR_policy_count=2
+
 Set DRIFTOWN_PROFILE=<profile> to run on a second Minikube cluster (own Terraform workspace).
 """
 from __future__ import annotations
@@ -17,10 +22,6 @@ import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-
-os.environ.setdefault("TF_VAR_statefulset_count", "4")           # before testbed.lab is used
-os.environ.setdefault("TF_VAR_api_count", "6")
-os.environ.setdefault("TF_VAR_policy_count", "2")
 
 from driftown import approved as approved_mod                     # noqa: E402
 from driftown import audit, drift_reader, guard, paths            # noqa: E402
@@ -112,6 +113,12 @@ def main() -> int:
             "tfdrift": subprocess.run([str(TFDRIFT), "--version"], capture_output=True, text=True).stdout.strip()}
     print(f"cluster {lab.PROFILE} ({ver}); creating the workloads, policies and HPAs", flush=True)
     lab.apply()
+    out_tf = lab.outputs()
+    want = {"statefulsets": 4, "api_deployments": 6, "rolebindings": 2, "networkpolicies": 2}
+    got = {k: len(out_tf.get(k, [])) for k in want}
+    if got != want:
+        raise SystemExit(f"Terraform made {got}, expected {want}. Export TF_VAR_statefulset_count=4 "
+                         "TF_VAR_api_count=6 TF_VAR_policy_count=2 in the shell and run again.")
     ensure_hpas()
     state = Path(tempfile.mkdtemp(prefix="driftown-exp3-"))
     rules = phase_rules(state, approved)
