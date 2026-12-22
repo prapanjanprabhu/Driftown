@@ -80,8 +80,8 @@ const k = (m) => N[E3].meta;
 // ---------- content ----------
 const title = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [run("DriftOwn: Ownership-Aware Drift Detection for Terraform-Managed Kubernetes Clusters", { size: 40 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [run("Prapanjan Prabhu", { size: 22 }), run("   and   ", { size: 22, italics: true }), run("[Guide name]", { size: 22 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [run("Department of Artificial Intelligence and Data Science", { size: 18, italics: true })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [run("Prapanjan Prabhu", { size: 22 }), run("   and   ", { size: 22, italics: true }), run("M. Kaliappan", { size: 22 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [run("Department of Artificial Intelligence and Data Science (student); M. Kaliappan, Professor (guide)", { size: 18, italics: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: [run("Ramco Institute of Technology, Rajapalayam, India", { size: 18, italics: true })] }),
 ];
 
