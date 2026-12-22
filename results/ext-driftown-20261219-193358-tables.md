@@ -21,3 +21,15 @@ Correct rate per scenario (real drift: alerted; expected drift S1 and S7: not al
 | B4 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 | B5 | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 |
 | B6 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 |
+
+Consistency: F1 of each round on its own (mean, standard deviation, worst round):
+
+| Method | Mean | SD | Min |
+|---|---|---|---|
+| B1 | 0.833 | 0.000 | 0.833 |
+| B2-norule | 0.833 | 0.000 | 0.833 |
+| B2 | 0.215 | 0.063 | 0.182 |
+| B3 | 0.750 | 0.000 | 0.750 |
+| B4 | 1.000 | 0.000 | 1.000 |
+| B5 | 0.333 | 0.000 | 0.333 |
+| B6 | 0.909 | 0.000 | 0.909 |

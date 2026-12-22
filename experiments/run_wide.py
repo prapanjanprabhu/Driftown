@@ -37,6 +37,8 @@ from testbed import lab                                           # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ADDR = re.compile(r'^(kubernetes_[a-z0-9_]+)\.[a-z0-9_]+\["([^"]+)"\]$')
+# Terraform's for_each key is "01"; the object's name is "rb-01" or "np-01".
+NAME_PREFIX = {"RoleBinding": "rb-", "NetworkPolicy": "np-"}
 
 
 def tfdrift_units(config: Path | None) -> tuple[list[str], float]:
@@ -46,7 +48,8 @@ def tfdrift_units(config: Path | None) -> tuple[list[str], float]:
     for a in alerts:
         m = ADDR.match(a)
         if m and m.group(1) in paths.RESOURCE_KINDS:
-            out.append(unit(paths.RESOURCE_KINDS[m.group(1)][1], m.group(2)))
+            kind = paths.RESOURCE_KINDS[m.group(1)][1]
+            out.append(unit(kind, NAME_PREFIX.get(kind, "") + m.group(2)))
         else:
             out.append(a)
     return sorted(set(out)), secs

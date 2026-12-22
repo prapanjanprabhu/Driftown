@@ -43,6 +43,15 @@ def _f1(tp: int, fp: int, fn: int) -> float:
     return 2 * p * r / (p + r) if p == p and r == r and p + r else float("nan")
 
 
+def _fix_name(a: str) -> str:
+    """Runs made before the runner added name prefixes list tfdrift's RoleBinding/NetworkPolicy alerts by
+    Terraform's for_each key ("RoleBinding/01"); the objects are named "rb-01" and "np-01"."""
+    for kind, pre in (("RoleBinding/", "rb-"), ("NetworkPolicy/", "np-")):
+        if a.startswith(kind) and not a[len(kind):].startswith(pre):
+            return kind + pre + a[len(kind):]
+    return a
+
+
 def score(rounds: list[dict], method: str) -> dict:
     tp = fp = fn = 0
     per_scn: dict[str, list[int]] = {}
@@ -57,7 +66,7 @@ def score(rounds: list[dict], method: str) -> dict:
         m = rd["methods"].get(method)
         if m is None:
             continue
-        alerted = set(m["alerts"])
+        alerted = {_fix_name(a) for a in m["alerts"]}
         alerts_total += len(alerted)
         secs.append(m["seconds"])
         if "cpu_s" in m:
